@@ -223,7 +223,7 @@ def load_data():
     ).str.strip()
 
     # Chain flag: the same brand appears at CHAIN_MIN_LOCATIONS or more shops
-    df["brand"] = df["dba"].map(brand_key)reuse
+    df["brand"] = df["dba"].map(brand_key)
     brand_sizes = df.drop_duplicates("camis")["brand"].value_counts()
     df["is_chain"] = df["brand"].map(brand_sizes) >= CHAIN_MIN_LOCATIONS
     return df
