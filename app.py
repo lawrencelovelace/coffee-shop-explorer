@@ -5,13 +5,13 @@ CS 230 final project.
 Lawrence DeLory, Section 5
 manhattan_coffee_shop_violations
 https://coffee-shop-explorer-8aqswvcvurzdekhzjytjbh.streamlit.app/
-This app helps visualize the violations recorded in coffee shops throughout Manhattan.
+This app helps visualize the violations recorded in coffee shops throughout Manhattan
 The target audience is any hopeful coffee shop owner who wants
 to know what to look out for when setting up shop and what the competition
 looks like depending on the area using ZIP codes.
-Claude, it did help with planning.
+LLM used: Claude (It did help with planning)
 Data: NYC Department of Health restaurant inspection
-results (most recent inspection per shop, one row per violation).
+results (most recent inspection per shop, one row per violation)
 
 #[DEPLOY] Deployed on Streamlit Community Cloud from a GitHub repo that holds
 app.py, the CSV, requirements.txt and .streamlit/config.toml. Followed instructions to deploy and had
@@ -73,6 +73,7 @@ COPY = {
 
 # #[DICT_DRIVEN] IDENTIFY & EXPLAIN grade -> label and map color. The map, the legend, the
 # multiselect labels and the tooltips are all built from this dictionary.
+# trace the key "B" to the screen (dot color, legend chip, dropdown label).
 GRADE_INFO = {
     "A": {"label": "Grade A", "color": [95, 133, 92]},
     "B": {"label": "Grade B", "color": [226, 168, 59]},
@@ -82,7 +83,6 @@ GRADE_INFO = {
     "None": {"label": "No grade on record", "color": [90, 75, 65]},
 }
 
-# #[DICT_DRIVEN] Q3 ranking options: one dictionary row per metric
 METRICS = {
     "Average inspection score (lower is better)": {
         "value": "avg_score",
@@ -106,8 +106,6 @@ METRICS = {
 
 OWNERSHIP_OPTIONS = ["All shops", "Independent only", "Chains only"]
 
-# #[STR_CLEAN] The file has "mojibake": text saved with the wrong encoding.
-# Each key is the broken text, each value is what it should say.
 TEXT_FIXES = {
     "\u00c2\u00b0": "\u00b0",            # Â°  ->  °   (so "Â°F" becomes "°F")
     "\u00c2\u00ba": "\u00ba",            # Âº  ->  º
@@ -165,7 +163,6 @@ def grade_info(grade):
     return GRADE_INFO.get(grade, GRADE_INFO["None"])
 
 
-# #[STR_CLEAN]
 def clean_text(series):
     """Repair encoding junk using TEXT_FIXES, then trim stray spaces."""
     cleaned = series
@@ -174,7 +171,6 @@ def clean_text(series):
     return cleaned.str.strip()
 
 
-# #[STR_CLEAN]
 def brand_key(name):
     """Boil a shop name down to a brand so chain locations group together.
 
@@ -191,11 +187,11 @@ def brand_key(name):
     return " ".join(words)
 
 
-#[STR_CLEAN] REVISE / REWRITE – I had AI explain re.split() to me so I could rewrite and revise the code.
+#[STR_CLEAN] REVISE / REWRITE – I had AI explain re.split() to me so I could rewrite and revise the original code because it suggested this more advanced technique.
 
 # 1. Turns a long violation sentence into a short chart label. This replaces use of .split("."), [0], [:60]
-# 2. This makes the cahrt more digestible and easier to see with smaller labels.
-# 3. Example: input -> output
+# 2. This makes the chart more digestible and easier to see with smaller labels.
+# 3. Example: A 142-character violation comes out as Food contact surface not properly washed, rinsed and sanitiz…, and a short one comes back unchanged
 def short_label(text, limit=60):
     """Friendly chart label: first sentence only, cut to `limit` characters."""
     first = re.split(r"[.;]", str(text))[0].strip()
@@ -208,7 +204,7 @@ def short_label(text, limit=60):
 def load_data():
     df = pd.read_csv(DATA_FILE)
 
-    # #[STR_CLEAN] fix broken characters in the two text columns
+    # fix broken characters in the two text columns
     df["violation_description"] = clean_text(df["violation_description"])
     df["dba"] = clean_text(df["dba"])
 
@@ -227,7 +223,7 @@ def load_data():
     ).str.strip()
 
     # Chain flag: the same brand appears at CHAIN_MIN_LOCATIONS or more shops
-    df["brand"] = df["dba"].map(brand_key)
+    df["brand"] = df["dba"].map(brand_key)reuse
     brand_sizes = df.drop_duplicates("camis")["brand"].value_counts()
     df["is_chain"] = df["brand"].map(brand_sizes) >= CHAIN_MIN_LOCATIONS
     return df
@@ -271,6 +267,7 @@ def zip_summary(shop_data):
 
 
 # #[REUSE_FUNC] AUGMENT One bar chart function with default parameters, used by Q2 and Q3.
+# Builds the bar chart to display data with accurate labels and visualizations, added default parameters like chart_title which adds a helpful title when changed.
 def make_bar_chart(data, category, value, color=PALETTE["terracotta"], ascending=False,
                    x_title=None, number_format=".0f", extra_tooltip=None,
                    category_title="Name", chart_title=""):
@@ -362,7 +359,7 @@ st.markdown(f"<style>{root_vars}{CSS}</style>", unsafe_allow_html=True)
 
 #[INPUT_CHECK] AUGMENT – Catches a file not found with the required try/except.
 
-# 1. Checks for no ZIP, no grade, no matches
+# 1. Checks for no ZIP, no grade, no matches or missing file.
 # 2. This is a necessary check to make sure missing fields are handled without breaking the app.
 # 3. User clears every ZIP, so this condition is true, so this message shows, and the map code never runs.
 try:
