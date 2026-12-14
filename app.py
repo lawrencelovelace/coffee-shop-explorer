@@ -1,6 +1,16 @@
-"""Grounds for Concern: Manhattan coffee shop inspection explorer.
+"""Manhattan coffee shop inspection explorer.
 
-CS 230 final project. Data: NYC Department of Health restaurant inspection
+CS 230 final project. 
+
+Lawrence DeLory, Section 5
+manhattan_coffee_shop_violations
+https://coffee-shop-explorer-8aqswvcvurzdekhzjytjbh.streamlit.app/
+This app helps visualize the violations recorded in coffee shops throughout Manhattan.
+The target audience is any hopeful coffee shop owner who wants
+to know what to look out for when setting up shop and what the competition
+looks like depending on the area using ZIP codes.
+Claude, it did help with planning.
+Data: NYC Department of Health restaurant inspection
 results (most recent inspection per shop, one row per violation).
 
 #[DEPLOY] Deployed on Streamlit Community Cloud from a GitHub repo that holds
