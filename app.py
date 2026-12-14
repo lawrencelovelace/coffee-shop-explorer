@@ -14,7 +14,10 @@ Data: NYC Department of Health restaurant inspection
 results (most recent inspection per shop, one row per violation).
 
 #[DEPLOY] Deployed on Streamlit Community Cloud from a GitHub repo that holds
-app.py, the CSV, requirements.txt and .streamlit/config.toml.
+app.py, the CSV, requirements.txt and .streamlit/config.toml. Followed instructions to deploy and had
+to make a github account and streamlit account and link them.
+Link: https://coffee-shop-explorer-8aqswvcvurzdekhzjytjbh.streamlit.app/
+Run with: streamlit run app.py.
 """
 import re
 from pathlib import Path
