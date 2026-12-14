@@ -68,7 +68,7 @@ COPY = {
     "footer": "Data: NYC Department of Health restaurant inspection results. Each shop shows its most recent inspection.",
 }
 
-# #[DICT_DRIVEN] grade -> label and map color. The map, the legend, the
+# #[DICT_DRIVEN] IDENTIFY & EXPLAIN grade -> label and map color. The map, the legend, the
 # multiselect labels and the tooltips are all built from this dictionary.
 GRADE_INFO = {
     "A": {"label": "Grade A", "color": [95, 133, 92]},
@@ -188,9 +188,11 @@ def brand_key(name):
     return " ".join(words)
 
 
-# #[STR_CLEAN]
-# I had AI explain to me how to use re.split for this function, I rewrote
-# and revised the function myself.
+#[STR_CLEAN] REVISE / REWRITE – I had AI explain re.split() to me so I could rewrite and revise the code.
+
+# 1. Turns a long violation sentence into a short chart label. This replaces use of .split("."), [0], [:60]
+# 2. This makes the cahrt more digestible and easier to see with smaller labels.
+# 3. Example: input -> output
 def short_label(text, limit=60):
     """Friendly chart label: first sentence only, cut to `limit` characters."""
     first = re.split(r"[.;]", str(text))[0].strip()
@@ -265,7 +267,7 @@ def zip_summary(shop_data):
     return summary
 
 
-# #[REUSE_FUNC] One bar chart function with default parameters, used by Q2 and Q3.
+# #[REUSE_FUNC] AUGMENT One bar chart function with default parameters, used by Q2 and Q3.
 def make_bar_chart(data, category, value, color=PALETTE["terracotta"], ascending=False,
                    x_title=None, number_format=".0f", extra_tooltip=None,
                    category_title="Name", chart_title=""):
@@ -354,6 +356,12 @@ st.set_page_config(page_title=COPY["page_title"], page_icon="☕", layout="wide"
 
 root_vars = ":root{" + "".join(f"--{name}:{hex_};" for name, hex_ in PALETTE.items()) + "}"
 st.markdown(f"<style>{root_vars}{CSS}</style>", unsafe_allow_html=True)
+
+#[INPUT_CHECK] AUGMENT – Catches a file not found with the required try/except.
+
+# 1. Checks for no ZIP, no grade, no matches
+# 2. This is a necessary check to make sure missing fields are handled without breaking the app.
+# 3. User clears every ZIP, so this condition is true, so this message shows, and the map code never runs.
 try:
     df = load_data()
 except FileNotFoundError:
